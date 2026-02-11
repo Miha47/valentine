@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="hr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Important Question 👀</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ffd6e7, #fff0f6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .container {
+      position: relative;
+      padding: 40px;
+      max-width: 90%;
+    }
+
+    h1 {
+      font-size: clamp(28px, 5vw, 48px);
+      margin-bottom: 20px;
+      color: #c2185b;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    .question {
+      font-size: clamp(20px, 4vw, 30px);
+      margin-bottom: 40px;
+      color: #880e4f;
+      animation: fadeIn 1.5s ease forwards;
+    }
+
+    .buttons {
+      position: relative;
+      height: 220px;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s ease;
+      position: absolute;
+    }
+
+    #yesBtn {
+      background: white;
+      color: #c2185b;
+      left: 30%;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.1);
+    }
+
+    #noBtn {
+      background: #ff4081;
+      color: white;
+      left: 55%;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    #comment {
+      margin-top: 30px;
+      font-size: 18px;
+      color: #ad1457;
+      min-height: 40px;
+    }
+
+    .heart {
+      font-size: 80px;
+      animation: pulse 1s infinite;
+    }
+
+    .floating-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floating-hearts span {
+      position: absolute;
+      bottom: -20px;
+      font-size: 20px;
+      animation: floatUp linear infinite;
+      opacity: 0.7;
+    }
+
+
+    .photo-meme {
+      position: fixed;
+      bottom: 10px;
+      right: 10px;
+      width: clamp(90px, 20vw, 140px);
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+      transform: scale(0) rotate(-10deg);
+      opacity: 0;
+      transition: 0.5s ease;
+      z-index: 50;
+    }
+
+    .photo-meme.show {
+      transform: scale(1) rotate(3deg);
+      opacity: 1;
+    }
+
+    .photo-caption {
+      position: fixed;
+      bottom: 110px;
+      right: 10px;
+      max-width: 160px;
+      background: white;
+      padding: 8px 12px;
+      border-radius: 15px;
+      font-size: 12px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: 0.4s ease;
+      z-index: 50;
+    }
+
+    .photo-caption.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes floatUp {
+      to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Pulsiranje YES gumba */
+    #yesBtn {
+      animation: yesPulse 2s infinite;
+    }
+
+    @keyframes yesPulse {
+      0% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.08);
+      }
+
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    /* Screen shake */
+    @keyframes shake {
+      0% {
+        transform: translate(0);
+      }
+
+      20% {
+        transform: translate(-5px, 3px);
+      }
+
+      40% {
+        transform: translate(5px, -3px);
+      }
+
+      60% {
+        transform: translate(-4px, 2px);
+      }
+
+      80% {
+        transform: translate(4px, -2px);
+      }
+
+      100% {
+        transform: translate(0);
+      }
+    }
+
+    .shake {
+      animation: shake 0.4s;
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.2);
+      }
+
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 600px) {
+
+      .buttons {
+        height: 260px;
+      }
+
+      #yesBtn {
+        left: 50%;
+        top: 20px;
+        transform: translateX(-50%);
+      }
+
+      #noBtn {
+        left: 50%;
+        top: 100px;
+        transform: translateX(-50%);
+      }
+
+      .photo-meme {
+        width: 90px;
+      }
+
+      .photo-caption {
+        font-size: 11px;
+        max-width: 120px;
+        bottom: 60px;
+        right: 90px;
+      }
+
+      .question img {
+        max-width: 100%;
+      }
+
+    }
+  </style>
+</head>
+
+<body>
+  <div class="floating-hearts" id="hearts"></div>
+  <div class="container" id="mainContent">
+    <h1>Hej mazo 😌💖</h1>
+    <p class="question">Do you wanna be my valentine? 🌹</p>
+
+    <div class="buttons">
+      <button id="yesBtn">DA 💘</button>
+      <button id="noBtn">NE 😐</button>
+    </div>
+
+    <p id="comment"></p>
+  </div>
+
+  <script>
+    // Floating hearts generator
+    const heartsContainer = document.getElementById("hearts");
+
+    function createHeart() {
+      const heart = document.createElement("span");
+      heart.innerHTML = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = 4 + Math.random() * 4 + "s";
+      heart.style.fontSize = 15 + Math.random() * 20 + "px";
+      heartsContainer.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 8000);
+    }
+
+    setInterval(createHeart, 500);
+
+
+    function launchConfetti() {
+      for (let i = 0; i < 80; i++) {
+        const conf = document.createElement("div");
+        conf.style.position = "fixed";
+        conf.style.left = "50%";
+        conf.style.top = "50%";
+        conf.style.width = "8px";
+        conf.style.height = "8px";
+        conf.style.background = `hsl(${Math.random() * 360},100%,60%)`;
+        conf.style.pointerEvents = "none";
+        conf.style.zIndex = "999";
+        document.body.appendChild(conf);
+
+        const angle = Math.random() * 2 * Math.PI;
+        const velocity = 200 + Math.random() * 200;
+
+        conf.animate([
+          { transform: "translate(-50%, -50%)" },
+          { transform: `translate(${Math.cos(angle) * velocity}px, ${Math.sin(angle) * velocity}px)` }
+        ], {
+          duration: 1000 + Math.random() * 500,
+          easing: "ease-out"
+        });
+
+        setTimeout(() => conf.remove(), 1500);
+      }
+    }
+
+
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const comment = document.getElementById("comment");
+    const container = document.querySelector(".buttons");
+
+    let attempt = 0;
+
+    const comments = [
+      "Khmm, aj probaj opet 😂",
+      "Ljubica prestani se zajebavat 😅",
+      "Krivi gumb 😏",
+      "Ne ne, ne ne 😌",
+      "Znao sam 🙄😑",
+      "System error: NE not allowed ❌",
+      "Najebat ćeš 🤗",
+      "To ti je test bio 👀",
+      "Mislim da će auto pogazit Deku-a 💔😂",
+      "Oke, sad si samo bezobrazna 😤❤️"
+    ];
+
+    let memeShown = false;
+
+    function showMemePhoto() {
+      if (memeShown) return;
+      memeShown = true;
+
+      const img = document.createElement("img");
+      img.src = "miha-helena.JPG";
+      img.className = "photo-meme";
+      document.body.appendChild(img);
+
+      const caption = document.createElement("div");
+      caption.className = "photo-caption";
+      caption.innerText = "opet smo autistični a? 😎❤️";
+      document.body.appendChild(caption);
+
+      setTimeout(() => {
+        img.classList.add("show");
+        caption.classList.add("show");
+      }, 50);
+    }
+
+    function moveButton() {
+      document.body.classList.add("shake");
+      setTimeout(() => {
+        document.body.classList.remove("shake");
+      }, 400);
+
+      attempt++;
+      yesBtn.style.transform = `scale(${1 + attempt * 0.05})`;
+      noBtn.style.position = "absolute";
+
+      const maxX = container.offsetWidth - noBtn.offsetWidth;
+      const maxY = container.offsetHeight - noBtn.offsetHeight;
+
+      const randomX = Math.random() * maxX;
+      const randomY = Math.random() * maxY;
+
+      noBtn.style.left = randomX + "px";
+      noBtn.style.top = randomY + "px";
+
+      noBtn.style.transform = `rotate(${Math.random() * 30 - 15}deg) scale(${1 - attempt * 0.03})`;
+
+      comment.textContent = comments[(attempt - 1) % comments.length];
+
+      if (attempt > 6) {
+        noBtn.textContent = "Ma DA 😅";
+        showMemePhoto();
+      }
+
+      if (attempt > 10) {
+        comment.textContent = "Plot twist...nema ne 💕";
+      }
+    }
+
+    noBtn.addEventListener("click", () => {
+      // mala dramatična pauza
+      noBtn.style.transition = "0.1s";
+
+      setTimeout(() => {
+        moveButton();
+      }, 80);
+    });
+
+    yesBtn.addEventListener("click", () => {
+      document.body.style.background = "radial-gradient(circle, #ff4081, #c2185b)";
+      setTimeout(() => {
+        document.body.style.background = "linear-gradient(135deg, #ffd6e7, #fff0f6)";
+      }, 600);
+      document.getElementById("mainContent").innerHTML = `
+        <div class="heart">❤️</div>
+        <h1>I bolje ti je 😎💖</h1>
+        <p class="question"><img src="/love-crush.gif" /></p>
+        <p style="margin-top:20px;font-size:18px;color:#880e4f;">
+          Volim te više od najviše puta infinity na infinity ❤️
+        </p>
+      `;
+
+      launchConfetti();
+    });
+  </script>
+
+</body>
+
+</html>
