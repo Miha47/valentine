@@ -229,7 +229,21 @@
       }
     }
 
+    .floating-hearts,
+    .floating-hearts span,
+    .photo-meme,
+    .photo-caption,
+    #yesBtn,
+    #noBtn {
+      transform: translateZ(0);
+      backface-visibility: hidden;
+      will-change: transform, opacity, left, top;
+    }
+
     @media (max-width: 600px) {
+      body {
+        overflow: visible;
+      }
 
       .buttons {
         height: 260px;
@@ -258,6 +272,32 @@
 
       .question img {
         max-width: 100%;
+      }
+
+      @keyframes shake {
+        0% {
+          transform: translate(0);
+        }
+
+        20% {
+          transform: translate(-2px, 1px);
+        }
+
+        40% {
+          transform: translate(2px, -1px);
+        }
+
+        60% {
+          transform: translate(-2px, 1px);
+        }
+
+        80% {
+          transform: translate(2px, -1px);
+        }
+
+        100% {
+          transform: translate(0);
+        }
       }
 
     }
@@ -385,6 +425,8 @@
 
       noBtn.style.left = randomX + "px";
       noBtn.style.top = randomY + "px";
+
+      noBtn.offsetHeight;
 
       noBtn.style.transform = `rotate(${Math.random() * 30 - 15}deg) scale(${1 - attempt * 0.03})`;
 
