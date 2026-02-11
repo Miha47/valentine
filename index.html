@@ -110,15 +110,15 @@
 
     .photo-meme {
       position: fixed;
-      bottom: 10px;
-      right: 10px;
-      width: clamp(90px, 20vw, 140px);
-      border-radius: 15px;
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+      bottom: 20px;
+      right: 20px;
+      width: 220px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
       transform: scale(0) rotate(-10deg);
       opacity: 0;
       transition: 0.5s ease;
-      z-index: 50;
+      z-index: 999;
     }
 
     .photo-meme.show {
@@ -128,18 +128,17 @@
 
     .photo-caption {
       position: fixed;
-      bottom: 110px;
-      right: 10px;
-      max-width: 160px;
+      bottom: 250px;
+      right: 20px;
       background: white;
-      padding: 8px 12px;
-      border-radius: 15px;
-      font-size: 12px;
+      padding: 10px 15px;
+      border-radius: 20px;
+      font-size: 14px;
       box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
       opacity: 0;
       transform: translateY(10px);
       transition: 0.4s ease;
-      z-index: 50;
+      z-index: 999;
     }
 
     .photo-caption.show {
@@ -248,15 +247,13 @@
         transform: translateX(-50%);
       }
 
-      .photo-meme {
-        width: 90px;
+      .photo-meme.show {
+        max-width: 100px;
       }
 
       .photo-caption {
-        font-size: 11px;
-        max-width: 120px;
-        bottom: 60px;
-        right: 90px;
+        bottom: 10px;
+        right: 80px;
       }
 
       .question img {
@@ -420,7 +417,7 @@
       document.getElementById("mainContent").innerHTML = `
         <div class="heart">❤️</div>
         <h1>I bolje ti je 😎💖</h1>
-        <p class="question"><img src="/love-crush.gif" /></p>
+        <p class="question"><img src="love-crush.gif" /></p>
         <p style="margin-top:20px;font-size:18px;color:#880e4f;">
           Volim te više od najviše puta infinity na infinity ❤️
         </p>
